@@ -18,62 +18,164 @@
     
     <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
-    
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
     <!-- ===== ENTRY SCREEN ===== -->
     <div id="entry-screen" class="entry-screen">
         <div class="oath-container">
             <h1 id="oath-text" class="oath-text">I solemnly swear I'm up to no good</h1>
-            <p id="instruction" class="instruction">Touch the constellation to begin your mischief</p>
+            <p id="instruction" class="instruction">Awaken the Hallows to begin your mischief</p>
             
-            <!-- Constellation Sigil -->
-            <div id="sigil" class="magical-sigil">
-                <svg width="200" height="200" viewBox="0 0 200 200" class="sigil-svg">
-                    <g class="constellation-group">
-                        <!-- Main Stars -->
-                        <circle cx="60" cy="80" r="4" class="star main-star" data-star="1"></circle>
-                        <circle cx="100" cy="50" r="4" class="star main-star" data-star="2"></circle>
-                        <circle cx="140" cy="80" r="4" class="star main-star" data-star="3"></circle>
-                        <circle cx="100" cy="120" r="4" class="star main-star" data-star="4"></circle>
-                        <circle cx="80" cy="150" r="4" class="star main-star" data-star="5"></circle>
-                        <circle cx="120" cy="150" r="4" class="star main-star" data-star="6"></circle>
+            <!-- Hallows Progress -->
+            <div class="hallow-counter">
+                <span id="hallow-count">0</span>/3 Hallows Activated
+            </div>
+            
+            <!-- Deathly Hallows Sigil -->
+            <div id="hallows-sigil" class="hallows-sigil">
+                <svg width="280" height="280" viewBox="0 0 200 200" class="sigil-svg">
+                    <defs>
+                        <!-- Silver Glow Gradient -->
+                        <radialGradient id="silverGlow">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+                            <stop offset="50%" stop-color="#e8e8e8" stop-opacity="0.5" />
+                            <stop offset="100%" stop-color="#c0c0c0" stop-opacity="0" />
+                        </radialGradient>
                         
-                        <!-- Connecting Lines -->
-                        <line x1="60" y1="80" x2="100" y2="50" class="constellation-line"></line>
-                        <line x1="100" y1="50" x2="140" y2="80" class="constellation-line"></line>
-                        <line x1="140" y1="80" x2="100" y2="120" class="constellation-line"></line>
-                        <line x1="100" y1="120" x2="80" y2="150" class="constellation-line"></line>
-                        <line x1="100" y1="120" x2="120" y2="150" class="constellation-line"></line>
+                        <!-- Inner Silver Gradient -->
+                        <radialGradient id="innerSilver">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+                            <stop offset="70%" stop-color="#c0c0c0" stop-opacity="0.3" />
+                            <stop offset="100%" stop-color="#888888" stop-opacity="0" />
+                        </radialGradient>
                         
-                        <!-- Center -->
-                        <circle cx="100" cy="100" r="8" class="sigil-core"></circle>
+                        <!-- Glow Filter -->
+                        <filter id="softGlow" height="300%" width="300%" x="-100%" y="-100%">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+                            <feOffset in="blur" dx="0" dy="0" result="offsetBlur" />
+                            <feFlood flood-color="white" flood-opacity="0.6" result="glowColor" />
+                            <feComposite in="glowColor" in2="offsetBlur" operator="in" result="softGlow" />
+                            <feMerge>
+                                <feMergeNode in="softGlow" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
                         
-                        <!-- Outer Ring -->
-                        <circle cx="100" cy="100" r="70" class="outer-ring"></circle>
+                        <!-- Intense Silver Glow -->
+                        <filter id="intenseGlow">
+                            <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+                            <feMerge>
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Background Glow (hidden initially) -->
+                    <circle cx="100" cy="100" r="85" class="background-glow" id="background-glow"></circle>
+                    
+                    <g transform="translate(100, 100)">
+                        <!-- Outer protective ring -->
+                        <circle cx="0" cy="0" r="80" class="outer-ring"></circle>
                         
-                        <!-- Binary Text -->
-                        <text x="100" y="100" text-anchor="middle" class="binary-text" opacity="0.3">
-                            01001000 01010000
+                        <!-- ===== THE DEATHLY HALLOWS ===== -->
+                        <!-- Triangle (Cloak) -->
+                        <path d="M 0,-70 L 60.62,35 L -60.62,35 Z" class="hallows-triangle"></path>
+                        
+                        <!-- Circle (Stone) - Perfectly inscribed in triangle -->
+                        <circle cx="0" cy="0" r="35" class="hallows-circle"></circle>
+                        
+                        <!-- Line (Wand) - Through center -->
+                        <line x1="0" y1="-70" x2="0" y2="70" class="hallows-line"></line>
+                        
+                        <!-- ===== INTERACTIVE DOTS AT TRIANGLE JOINTS ===== -->
+                        <!-- Top dot (Wand) -->
+                        <g class="hallow-dot-group" data-hallow="wand">
+                            <circle cx="0" cy="-70" r="8" class="hallow-dot" id="dot-wand">
+                                <title>Elder Wand - Power</title>
+                            </circle>
+                            <text x="0" y="-85" text-anchor="middle" class="hallow-label">Wand</text>
+                        </g>
+                        
+                        <!-- Left dot (Cloak) -->
+                        <g class="hallow-dot-group" data-hallow="cloak">
+                            <circle cx="-60.62" cy="35" r="8" class="hallow-dot" id="dot-cloak">
+                                <title>Cloak of Invisibility - Stealth</title>
+                            </circle>
+                            <text x="-60.62" y="55" text-anchor="middle" class="hallow-label">Cloak</text>
+                        </g>
+                        
+                        <!-- Right dot (Stone) -->
+                        <g class="hallow-dot-group" data-hallow="stone">
+                            <circle cx="60.62" cy="35" r="8" class="hallow-dot" id="dot-stone">
+                                <title>Resurrection Stone - Recovery</title>
+                            </circle>
+                            <text x="60.62" y="55" text-anchor="middle" class="hallow-label">Stone</text>
+                        </g>
+                        
+                        <!-- ===== CONNECTION PATHS ===== -->
+                        <!-- Wand to Cloak -->
+                        <path d="M 0,-70 L -60.62,35" class="connection-path" id="path-wand-cloak"></path>
+                        
+                        <!-- Cloak to Stone -->
+                        <path d="M -60.62,35 L 60.62,35" class="connection-path" id="path-cloak-stone"></path>
+                        
+                        <!-- Stone to Wand -->
+                        <path d="M 60.62,35 L 0,-70" class="connection-path" id="path-stone-wand"></path>
+                        
+                        <!-- ===== ANIMATED ELEMENTS ===== -->
+                        <!-- Rotating inner gear (cyber touch) -->
+                        <g class="inner-gear">
+                            <circle cx="0" cy="0" r="25" class="gear-circle"></circle>
+                            <path d="M 0,-25 L 0,25 M -25,0 L 25,0" class="gear-cross"></path>
+                            <circle cx="0" cy="0" r="5" class="gear-center"></circle>
+                        </g>
+                        
+                        <!-- Binary rings -->
+                        <text x="0" y="0" text-anchor="middle" class="binary-ring" opacity="0.3">
+                            <textPath href="#binaryPath" startOffset="0%">
+                                01101000 01100001 01110010 01110010 01111001
+                            </textPath>
                         </text>
+                        
+                        <!-- Define circular path for binary text -->
+                        <path id="binaryPath" d="M 0,-45 A 45,45 0 1,1 0,45 A 45,45 0 1,1 0,-45" 
+                              fill="transparent"/>
+                        
+                        <!-- Runes at vertices -->
+                        <text x="0" y="-88" text-anchor="middle" class="vertex-rune" data-rune="wand">ᚹ</text>
+                        <text x="-75" y="40" text-anchor="middle" class="vertex-rune" data-rune="cloak">ᚲ</text>
+                        <text x="75" y="40" text-anchor="middle" class="vertex-rune" data-rune="stone">ᛋ</text>
+                        
+                        <!-- Pulse waves -->
+                        <circle cx="0" cy="0" r="10" class="pulse-wave" id="pulse-1"></circle>
+                        <circle cx="0" cy="0" r="10" class="pulse-wave" id="pulse-2"></circle>
+                        <circle cx="0" cy="0" r="10" class="pulse-wave" id="pulse-3"></circle>
                     </g>
                 </svg>
-                <div class="sigil-glow"></div>
+                
+                <!-- Overlay for particle effects -->
+                <canvas id="hallows-particles" class="hallows-particles"></canvas>
+                
+                <!-- Cinematic light beams -->
+                <div class="light-beam beam-1"></div>
+                <div class="light-beam beam-2"></div>
+                <div class="light-beam beam-3"></div>
             </div>
         </div>
     </div>
 
     <!-- ===== MAIN CONTENT ===== -->
     <div id="main-content" class="main-content">
-        <!-- Background Canvas -->
+        <!-- Background Canvas for Three.js -->
         <canvas id="magic-canvas"></canvas>
         
-        <!-- Patronus -->
+        <!-- Patronus Element -->
         <div id="patronus" class="patronus"></div>
         
-        <!-- Scroll Progress -->
+        <!-- Navigation Progress -->
         <div class="scroll-progress">
             <div class="progress-bar"></div>
             <div class="progress-dot" data-section="prophecy"></div>
@@ -85,8 +187,8 @@
         <!-- Sections -->
         <section id="prophecy" class="section prophecy-section">
             <div class="content-container">
-                <h2 class="your-name">YOUR NAME</h2>
-                <p class="title">Cyber Security Mage & Digital Artificer</p>
+                <h2 class="your-name">Sankarnath CH</h2>
+                <p class="title">Cyber Security & AI Enthusiast</p>
                 <p class="description">A modern wizard weaving code and security spells in the digital realm. Specializing in protecting systems from dark forces while crafting elegant digital experiences.</p>
             </div>
         </section>
@@ -96,139 +198,171 @@
                 <h2 class="section-title"><span class="roman-numeral">I</span> THE WIZARD'S MANIFESTO</h2>
                 
                 <div class="about-grid">
-                    <div class="portrait-container">
-                        <div class="portrait-frame">
-                            <div class="portrait-placeholder">
-                                <i class="fas fa-user-secret"></i>
-                            </div>
-                            <div class="frame-decoration"></div>
-                        </div>
-                    </div>
+                    <div class="portrait-container" id="portraitCard">
+    <div class="portrait-card">
+        <div class="portrait-frame portrait-front">
+            <div class="portrait-placeholder">
+                <i class="fas fa-user-secret"></i>
+            </div>
+            <div class="frame-decoration"></div>
+        </div>
+        
+        <div class="portrait-frame portrait-back">
+            <div class="portrait-placeholder">
+                <img src="assets/images/img.png" alt="Sankarnath CH" class="portrait-photo">
+            </div>
+            <div class="frame-decoration"></div>
+        </div>
+    </div>
+</div>
                     
                     <div class="about-content">
                         <div class="education-section">
                             <h3><i class="fas fa-scroll"></i> MAGICAL TRAINING</h3>
                             <div class="education-item">
-                                <h4>University of Digital Arts</h4>
-                                <p class="degree">Master of Cyber Security</p>
-                                <p class="year">2019 - 2023</p>
+                                <h4>St Joseph's College of Engineering and Technology Palai</h4>
+                                <p class="degree">BTech in Computer Science Engineering with Cyber Security</p>
+                                <p class="year">2022 - 2026</p>
                             </div>
                             <div class="education-item">
-                                <h4>Hogwarts Institute of Technology</h4>
-                                <p class="degree">Bachelor of Computer Science</p>
-                                <p class="year">2015 - 2019</p>
+                                <h4>Bishop Moore Vidyapith Mavelikara</h4>
+                                <p class="degree">ICSE</p>
+                                <p class="year">2010 - 2022</p>
                             </div>
                         </div>
                         
                         <div class="story-section">
                             <h3><i class="fas fa-quill"></i> THE SORCERER'S TALE</h3>
-                            <p>I began my journey in the halls of traditional computer science, but soon discovered the magical art of cybersecurity. Like a modern-day wizard, I learned to cast protective spells around digital systems, ward off malicious entities, and engineer elegant solutions to complex problems.</p>
-                            <p>My craft blends ancient principles of protection with cutting-edge technology, creating digital fortresses that are both secure and beautiful.</p>
+                            <p>A modern digital wizard devoted to building secure, intelligent systems. Blending technical depth with real-world problem solving, I create solutions that protect, strengthen, and refine digital experiences.</p>
+                            <p>My current focus lies at the intersection of artificial intelligence and cyber security — advancing threat detection, automating security analysis, and exploring the ethical responsibilities tied to emerging technologies.</p>
                         </div>
                         
                         <div class="focus-section">
-                            <h3><i class="fas fa-star"></i> AREAS OF MASTERY</h3>
-                            <div class="focus-grid">
-                                <div class="focus-card" data-focus="security">
-                                    <div class="focus-icon">🛡️</div>
-                                    <h4>Cyber Security</h4>
-                                    <p>Protecting digital realms from dark forces</p>
-                                </div>
-                                <div class="focus-card" data-focus="frontend">
-                                    <div class="focus-icon">✨</div>
-                                    <h4>Frontend Magic</h4>
-                                    <p>Casting visual spells with React & Vue</p>
-                                </div>
-                                <div class="focus-card" data-focus="backend">
-                                    <div class="focus-icon">⚡</div>
-                                    <h4>Backend Wizardry</h4>
-                                    <p>Conjuring powerful server-side magic</p>
-                                </div>
-                                <div class="focus-card" data-focus="devops">
-                                    <div class="focus-icon">🌀</div>
-                                    <h4>DevOps Alchemy</h4>
-                                    <p>Transforming code into scalable systems</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        
+    <h3><i class="fas fa-star"></i> AREAS OF MASTERY</h3>
+    <div class="focus-grid">
 
-        <section id="projects" class="section projects-section">
-            <div class="content-container">
-                <h2 class="section-title"><span class="roman-numeral">II</span> GRIMOIRE OF CREATIONS</h2>
-                
-                <div class="projects-grid">
-                    <div class="project-card" data-effect="avada">
-                        <div class="project-preview">
-                            <div class="project-image-placeholder">
-                                <i class="fas fa-shield-alt"></i>
-                            </div>
-                            <div class="project-overlay"></div>
-                        </div>
-                        <div class="project-info">
-                            <h3>Security Sentinel</h3>
-                            <div class="tech-stack">
-                                <span class="tech-tag">Python</span>
-                                <span class="tech-tag">Django</span>
-                                <span class="tech-tag">React</span>
-                            </div>
-                            <p>A comprehensive security monitoring system that detects and neutralizes threats in real-time.</p>
-                            <div class="project-links">
-                                <a href="#" class="link-btn code-link"><i class="fab fa-github"></i> Incantation</a>
-                                <a href="#" class="link-btn demo-link"><i class="fas fa-eye"></i> View Spell</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="project-card" data-effect="smoke">
-                        <div class="project-preview">
-                            <div class="project-image-placeholder">
-                                <i class="fas fa-moon"></i>
-                            </div>
-                            <div class="project-overlay"></div>
-                        </div>
-                        <div class="project-info">
-                            <h3>Lunar Crypt</h3>
-                            <div class="tech-stack">
-                                <span class="tech-tag">Node.js</span>
-                                <span class="tech-tag">TypeScript</span>
-                                <span class="tech-tag">MongoDB</span>
-                            </div>
-                            <p>End-to-end encrypted messaging platform with self-destructing messages.</p>
-                            <div class="project-links">
-                                <a href="#" class="link-btn code-link"><i class="fab fa-github"></i> Incantation</a>
-                                <a href="#" class="link-btn demo-link"><i class="fas fa-eye"></i> View Spell</a>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="project-card" data-effect="map">
-                        <div class="project-preview">
-                            <div class="project-image-placeholder">
-                                <i class="fas fa-map"></i>
-                            </div>
-                            <div class="project-overlay"></div>
-                        </div>
-                        <div class="project-info">
-                            <h3>Marauder's Dashboard</h3>
-                            <div class="tech-stack">
-                                <span class="tech-tag">Vue.js</span>
-                                <span class="tech-tag">D3.js</span>
-                                <span class="tech-tag">Firebase</span>
-                            </div>
-                            <p>Interactive data visualization dashboard with real-time updates and custom metrics.</p>
-                            <div class="project-links">
-                                <a href="#" class="link-btn code-link"><i class="fab fa-github"></i> Incantation</a>
-                                <a href="#" class="link-btn demo-link"><i class="fas fa-eye"></i> View Spell</a>
-                            </div>
-                        </div>
+        <div class="focus-card" data-focus="ethical-hacking">
+            <div class="focus-icon">🛡</div>
+            <h4>Ethical Hacking</h4>
+            <p>Uncovering hidden vulnerabilities and breaking digital illusions</p>
+        </div>
+
+        <div class="focus-card" data-focus="prompt-engineering">
+            <div class="focus-icon">🪄</div>
+            <h4>Prompt Engineering</h4>
+            <p>Crafting precise incantations to command intelligent systems</p>
+        </div>
+
+        <div class="focus-card" data-focus="secure-development">
+            <div class="focus-icon">🔐</div>
+            <h4>Secure Software Development</h4>
+            <p>Forging resilient code with security woven into its core</p>
+        </div>
+
+        <div class="focus-card" data-focus="ai-integration">
+            <div class="focus-icon">🤖</div>
+            <h4>AI Integration</h4>
+            <p>Binding artificial intelligence into systems for insight and defense</p>
+        </div>
+
+    </div>
+</div>
+
                     </div>
                 </div>
             </div>
         </section>
+        <div class="projects-grid">
+
+    <!-- TRACE AI -->
+    <div class="project-card" data-effect="avada">
+        <div class="project-preview">
+            <div class="project-image-placeholder">
+                <i class="fas fa-eye"></i>
+            </div>
+            <div class="project-overlay"></div>
+        </div>
+        <div class="project-info">
+            <h3>TRACE AI</h3>
+            <div class="tech-stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Forensics</span>
+                <span class="tech-tag">Machine Learning</span>
+            </div>
+            <p>
+                A digital divination crafted from multiple forensic arts, peering beyond illusion to determine whether an image is authentic or forged.
+            </p>
+            <div class="project-links">
+                <a href="#" class="link-btn code-link">
+                    <i class="fab fa-github"></i> Incantation
+                </a>
+                <a href="#" class="link-btn demo-link">
+                    <i class="fas fa-eye"></i> View Spell
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOCUSFLOW -->
+    <div class="project-card" data-effect="smoke">
+        <div class="project-preview">
+            <div class="project-image-placeholder">
+                <i class="fas fa-wand-magic"></i>
+            </div>
+            <div class="project-overlay"></div>
+        </div>
+        <div class="project-info">
+            <h3>FocusFlow</h3>
+            <div class="tech-stack">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+            </div>
+            <p>
+                An assistive enchantment woven into the browser, guiding scattered minds and clarifying perception for those touched by distraction or distortion.
+            </p>
+            <div class="project-links">
+                <a href="#" class="link-btn code-link">
+                    <i class="fab fa-github"></i> Incantation
+                </a>
+                <a href="#" class="link-btn demo-link">
+                    <i class="fas fa-eye"></i> View Spell
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- VOTE-X -->
+    <div class="project-card" data-effect="map">
+        <div class="project-preview">
+            <div class="project-image-placeholder">
+                <i class="fas fa-vote-yea"></i>
+            </div>
+            <div class="project-overlay"></div>
+        </div>
+        <div class="project-info">
+            <h3>Vote-X</h3>
+            <div class="tech-stack">
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">Solidity</span>
+            </div>
+            <p>
+                A decentralized covenant of trust, forged upon the blockchain to ensure transparent, tamper-proof, and verifiable digital elections.
+            </p>
+            <div class="project-links">
+                <a href="#" class="link-btn code-link">
+                    <i class="fab fa-github"></i> Incantation
+                </a>
+                <a href="#" class="link-btn demo-link">
+                    <i class="fas fa-eye"></i> View Spell
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
 
         <section id="contact" class="section contact-section">
             <div class="content-container">
@@ -254,28 +388,27 @@
                             </button>
                         </form>
                     </div>
-                    
                     <div class="social-container">
-                        <h3><i class="fas fa-share-alt"></i> Other Ways to Connect</h3>
-                        <div class="social-links">
-                            <a href="#" class="social-link">
-                                <i class="fab fa-github"></i>
-                                <span>GitHub</span>
-                            </a>
-                            <a href="#" class="social-link">
-                                <i class="fab fa-linkedin"></i>
-                                <span>LinkedIn</span>
-                            </a>
-                            <a href="#" class="social-link">
-                                <i class="fab fa-twitter"></i>
-                                <span>Twitter</span>
-                            </a>
-                            <a href="mailto:your@email.com" class="social-link">
-                                <i class="fas fa-envelope"></i>
-                                <span>Email</span>
-                            </a>
-                        </div>
-                        
+    <h3><i class="fas fa-share-alt"></i> Other Ways to Connect</h3>
+    <div class="social-links">
+        <a href="https://github.com/EkRiDiZ" target="_blank" rel="noopener noreferrer" class="social-link">
+            <i class="fab fa-github"></i><span>GitHub</span>
+        </a>
+        <a href="https://www.linkedin.com/in/sankarnathch/" target="_blank" rel="noopener noreferrer" class="social-link">
+            <i class="fab fa-linkedin"></i><span>LinkedIn</span>
+        </a>
+
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chsankarnath65@gmail.com"
+            class="social-link"
+            target="_blank"
+            rel="noopener noreferrer">
+                <i class="fas fa-envelope"></i>
+                <span>Gmail</span>
+            </a>
+
+    </div>
+</div>
+
                         <div class="contact-info">
                             <p><i class="fas fa-map-marker-alt"></i> Digital Realm</p>
                             <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
@@ -293,7 +426,8 @@
     </div>
 
     <!-- JavaScript Files -->
+    <script src="magicBackground.js"></script>
     <script src="script.js"></script>
-    <script src="assets/scripts/magicBackground.js"></script>
+    
 </body>
 </html>
