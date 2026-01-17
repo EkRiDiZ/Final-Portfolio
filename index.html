@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Magical Portfolio</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Pro:wght@300;400;600&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Our Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- ===== ENTRY SCREEN ===== -->
+    <div id="entry-screen" class="entry-screen">
+        <div class="oath-container">
+            <h1 id="oath-text" class="oath-text">I solemnly swear I'm up to no good</h1>
+            <p id="instruction" class="instruction">Touch the constellation to begin your mischief</p>
+            
+            <!-- Constellation Sigil -->
+            <div id="sigil" class="magical-sigil">
+                <svg width="200" height="200" viewBox="0 0 200 200" class="sigil-svg">
+                    <g class="constellation-group">
+                        <!-- Main Stars -->
+                        <circle cx="60" cy="80" r="4" class="star main-star" data-star="1"></circle>
+                        <circle cx="100" cy="50" r="4" class="star main-star" data-star="2"></circle>
+                        <circle cx="140" cy="80" r="4" class="star main-star" data-star="3"></circle>
+                        <circle cx="100" cy="120" r="4" class="star main-star" data-star="4"></circle>
+                        <circle cx="80" cy="150" r="4" class="star main-star" data-star="5"></circle>
+                        <circle cx="120" cy="150" r="4" class="star main-star" data-star="6"></circle>
+                        
+                        <!-- Connecting Lines -->
+                        <line x1="60" y1="80" x2="100" y2="50" class="constellation-line"></line>
+                        <line x1="100" y1="50" x2="140" y2="80" class="constellation-line"></line>
+                        <line x1="140" y1="80" x2="100" y2="120" class="constellation-line"></line>
+                        <line x1="100" y1="120" x2="80" y2="150" class="constellation-line"></line>
+                        <line x1="100" y1="120" x2="120" y2="150" class="constellation-line"></line>
+                        
+                        <!-- Center -->
+                        <circle cx="100" cy="100" r="8" class="sigil-core"></circle>
+                        
+                        <!-- Outer Ring -->
+                        <circle cx="100" cy="100" r="70" class="outer-ring"></circle>
+                        
+                        <!-- Binary Text -->
+                        <text x="100" y="100" text-anchor="middle" class="binary-text" opacity="0.3">
+                            01001000 01010000
+                        </text>
+                    </g>
+                </svg>
+                <div class="sigil-glow"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div id="main-content" class="main-content">
+        <!-- Background Canvas -->
+        <canvas id="magic-canvas"></canvas>
+        
+        <!-- Patronus -->
+        <div id="patronus" class="patronus"></div>
+        
+        <!-- Scroll Progress -->
+        <div class="scroll-progress">
+            <div class="progress-bar"></div>
+            <div class="progress-dot" data-section="prophecy"></div>
+            <div class="progress-dot" data-section="manifesto"></div>
+            <div class="progress-dot" data-section="projects"></div>
+            <div class="progress-dot" data-section="contact"></div>
+        </div>
+
+        <!-- Sections -->
+        <section id="prophecy" class="section prophecy-section">
+            <div class="content-container">
+                <h2 class="your-name">YOUR NAME</h2>
+                <p class="title">Cyber Security Mage & Digital Artificer</p>
+                <p class="description">A modern wizard weaving code and security spells in the digital realm. Specializing in protecting systems from dark forces while crafting elegant digital experiences.</p>
+            </div>
+        </section>
+
+        <section id="manifesto" class="section manifesto-section">
+            <div class="content-container">
+                <h2 class="section-title"><span class="roman-numeral">I</span> THE WIZARD'S MANIFESTO</h2>
+                
+                <div class="about-grid">
+                    <div class="portrait-container">
+                        <div class="portrait-frame">
+                            <div class="portrait-placeholder">
+                                <i class="fas fa-user-secret"></i>
+                            </div>
+                            <div class="frame-decoration"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content">
+                        <div class="education-section">
+                            <h3><i class="fas fa-scroll"></i> MAGICAL TRAINING</h3>
+                            <div class="education-item">
+                                <h4>University of Digital Arts</h4>
+                                <p class="degree">Master of Cyber Security</p>
+                                <p class="year">2019 - 2023</p>
+                            </div>
+                            <div class="education-item">
+                                <h4>Hogwarts Institute of Technology</h4>
+                                <p class="degree">Bachelor of Computer Science</p>
+                                <p class="year">2015 - 2019</p>
+                            </div>
+                        </div>
+                        
+                        <div class="story-section">
+                            <h3><i class="fas fa-quill"></i> THE SORCERER'S TALE</h3>
+                            <p>I began my journey in the halls of traditional computer science, but soon discovered the magical art of cybersecurity. Like a modern-day wizard, I learned to cast protective spells around digital systems, ward off malicious entities, and engineer elegant solutions to complex problems.</p>
+                            <p>My craft blends ancient principles of protection with cutting-edge technology, creating digital fortresses that are both secure and beautiful.</p>
+                        </div>
+                        
+                        <div class="focus-section">
+                            <h3><i class="fas fa-star"></i> AREAS OF MASTERY</h3>
+                            <div class="focus-grid">
+                                <div class="focus-card" data-focus="security">
+                                    <div class="focus-icon">🛡️</div>
+                                    <h4>Cyber Security</h4>
+                                    <p>Protecting digital realms from dark forces</p>
+                                </div>
+                                <div class="focus-card" data-focus="frontend">
+                                    <div class="focus-icon">✨</div>
+                                    <h4>Frontend Magic</h4>
+                                    <p>Casting visual spells with React & Vue</p>
+                                </div>
+                                <div class="focus-card" data-focus="backend">
+                                    <div class="focus-icon">⚡</div>
+                                    <h4>Backend Wizardry</h4>
+                                    <p>Conjuring powerful server-side magic</p>
+                                </div>
+                                <div class="focus-card" data-focus="devops">
+                                    <div class="focus-icon">🌀</div>
+                                    <h4>DevOps Alchemy</h4>
+                                    <p>Transforming code into scalable systems</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section projects-section">
+            <div class="content-container">
+                <h2 class="section-title"><span class="roman-numeral">II</span> GRIMOIRE OF CREATIONS</h2>
+                
+                <div class="projects-grid">
+                    <div class="project-card" data-effect="avada">
+                        <div class="project-preview">
+                            <div class="project-image-placeholder">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Security Sentinel</h3>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">Django</span>
+                                <span class="tech-tag">React</span>
+                            </div>
+                            <p>A comprehensive security monitoring system that detects and neutralizes threats in real-time.</p>
+                            <div class="project-links">
+                                <a href="#" class="link-btn code-link"><i class="fab fa-github"></i> Incantation</a>
+                                <a href="#" class="link-btn demo-link"><i class="fas fa-eye"></i> View Spell</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-effect="smoke">
+                        <div class="project-preview">
+                            <div class="project-image-placeholder">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Lunar Crypt</h3>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">MongoDB</span>
+                            </div>
+                            <p>End-to-end encrypted messaging platform with self-destructing messages.</p>
+                            <div class="project-links">
+                                <a href="#" class="link-btn code-link"><i class="fab fa-github"></i> Incantation</a>
+                                <a href="#" class="link-btn demo-link"><i class="fas fa-eye"></i> View Spell</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-effect="map">
+                        <div class="project-preview">
+                            <div class="project-image-placeholder">
+                                <i class="fas fa-map"></i>
+                            </div>
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-info">
+                            <h3>Marauder's Dashboard</h3>
+                            <div class="tech-stack">
+                                <span class="tech-tag">Vue.js</span>
+                                <span class="tech-tag">D3.js</span>
+                                <span class="tech-tag">Firebase</span>
+                            </div>
+                            <p>Interactive data visualization dashboard with real-time updates and custom metrics.</p>
+                            <div class="project-links">
+                                <a href="#" class="link-btn code-link"><i class="fab fa-github"></i> Incantation</a>
+                                <a href="#" class="link-btn demo-link"><i class="fas fa-eye"></i> View Spell</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <div class="content-container">
+                <h2 class="section-title"><span class="roman-numeral">III</span> THE OWLERY</h2>
+                
+                <div class="contact-grid">
+                    <div class="contact-form-container">
+                        <form id="owl-form" class="owl-form">
+                            <div class="form-group">
+                                <label for="name"><i class="fas fa-user"></i> Your Name</label>
+                                <input type="text" id="name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email"><i class="fas fa-envelope"></i> Owl Address</label>
+                                <input type="email" id="email" placeholder="your@owlmail.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message"><i class="fas fa-scroll"></i> Message Scroll</label>
+                                <textarea id="message" placeholder="Write your message here..." rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="send-btn">
+                                <i class="fas fa-feather-alt"></i> Send by Owl Post
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="social-container">
+                        <h3><i class="fas fa-share-alt"></i> Other Ways to Connect</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-github"></i>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-linkedin"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                                <span>Twitter</span>
+                            </a>
+                            <a href="mailto:your@email.com" class="social-link">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email</span>
+                            </a>
+                        </div>
+                        
+                        <div class="contact-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Digital Realm</p>
+                            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                            <p><i class="fas fa-at"></i> wizard@digitalrealm.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="portfolio-footer">
+            <p id="mischief-btn" class="mischief-btn">Mischief Managed</p>
+            <p class="copyright">© <span id="current-year"></span> Your Name. All magic reserved.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="script.js"></script>
+    <script src="assets/scripts/magicBackground.js"></script>
+</body>
+</html>
